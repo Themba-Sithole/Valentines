@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Naomi ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafcc, #ffc8dd, #cdb4db);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .page {
+            display: none;
+            padding: 40px 30px;
+            min-height: 600px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .page.active {
+            display: flex;
+        }
+        
+        h1 {
+            color: #e63946;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #9d4edd;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            color: #5a189a;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+        
+        .option-btn {
+            padding: 15px 10px;
+            background-color: #ffafcc;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #5a189a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-btn:hover {
+            background-color: #ff8fab;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .option-btn.correct {
+            background-color: #80ffdb;
+            color: #006466;
+        }
+        
+        .option-btn.wrong {
+            background-color: #ff758f;
+            color: #720026;
+        }
+        
+        .image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .heart {
+            color: #e63946;
+            font-size: 2rem;
+            margin: 10px;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 30px;
+            max-width: 500px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background-color: #9d4edd;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+        
+        .nav-btn:hover {
+            background-color: #7b2cbf;
+            transform: translateY(-3px);
+        }
+        
+        .nav-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .popup-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .popup h3 {
+            color: #e63946;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .popup p {
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .valentine-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .valentine-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #yes-btn {
+            background-color: #80ffdb;
+            color: #006466;
+        }
+        
+        #no-btn {
+            background-color: #ff758f;
+            color: #720026;
+            position: relative;
+        }
+        
+        .error-message {
+            color: #e63946;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .spline-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 5px solid #ffafcc;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #f1f1f1;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ffafcc, #e63946);
+            width: 20%;
+            transition: width 0.5s ease;
+        }
+        
+        .page-counter {
+            color: #9d4edd;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .options { grid-template-columns: 1fr; }
+            .valentine-options { flex-direction: column; gap: 15px; }
+            .page { padding: 25px 15px; min-height: 500px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <!-- Page 1: Welcome -->
+        <div class="page active" id="page1">
+            <div class="heart"><i class="fas fa-heart"></i></div>
+            <h1>Welcome Naomi My Love</h1>
+            <p>My dearest Naomi, I've created something special just for you. Get ready for a little trip down memory lane before I ask you something very important!</p>
+            <p>Click "Next" when you're ready to begin our adventure ❤️</p>
+            <div class="navigation">
+                <button class="nav-btn" onclick="nextPage()">Let's Begin <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="page-counter">Page 1 of 6</div>
+        </div>
+        
+        <!-- Page 2: Dating Anniversary Question -->
+        <div class="page" id="page2">
+            <h2>Question 1</h2>
+            <div class="question">When did we start dating?</div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, '10 July 2024')">14 February 2024</button>
+                <button class="option-btn" onclick="checkAnswer(this, '10 July 2024')">5 May 2024</button>
+                <button class="option-btn" onclick="checkAnswer(this, '10 July 2024')">10 July 2024</button>
+                <button class="option-btn" onclick="checkAnswer(this, '10 July 2024')">21 December 2024</button>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="nav-btn" id="next-btn-2" onclick="nextPage()" disabled>Next Question <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="page-counter">Page 2 of 6</div>
+        </div>
+        
+        <!-- Page 3: First Date Location Question -->
+        <div class="page" id="page3">
+            <h2>Question 2</h2>
+            <div class="question">Where was our first date?</div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, 'Quay Four')">McDonald's</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Quay Four')">Burger King</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Quay Four')">Quay Four</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Quay Four')">Spur</button>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="nav-btn" id="next-btn-3" onclick="nextPage()" disabled>Next Question <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="page-counter">Page 3 of 6</div>
+        </div>
+        
+        <!-- Page 4: First Gift Question -->
+        <div class="page" id="page4">
+            <h2>Question 3</h2>
+            <div class="question">What was the first gift I gave you?</div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, 'Headphones')">Watch</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Headphones')">Dress</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Headphones')">Headphones</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Headphones')">Crocs</button>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="nav-btn" id="next-btn-4" onclick="nextPage()" disabled>Next Question <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="page-counter">Page 4 of 6</div>
+        </div>
+        
+        <!-- Page 5: Two Questions - Photo Location & Preferred Getaway -->
+        <div class="page" id="page5">
+            <h2>Question 4 & 5</h2>
+            
+            <div class="question">Where was this picture taken?</div>
+            <div class="image-container">
+                <!-- Replace with your actual image path -->
+                <img src="WhatsApp Image 2026-02-02 at 20.28.31.jpeg" alt="Our special place" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, 'Mouille Point')">Mowbray</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Mouille Point')">Rondebosch</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Mouille Point')">Mouille Point</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Mouille Point')">Cape Agulhas</button>
+            </div>
+            
+            <div class="question" style="margin-top: 40px;">What is your preferred getaway?</div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, 'Durban')">Durban</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Durban')">Botswana</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Durban')">Zimbabwe</button>
+                <button class="option-btn" onclick="checkAnswer(this, 'Durban')">Malawi</button>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+                <button class="nav-btn" id="next-btn-5" onclick="nextPage()" disabled>The Final Question <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="page-counter">Page 5 of 6</div>
+        </div>
+        
+        <!-- Page 6: Valentine Proposal -->
+        <div class="page" id="page6">
+            <div class="heart"><i class="fas fa-heart"></i></div>
+            <h1>My Dearest Naomi</h1>
+            <p>You've made it through all our memories! Now for the most important question...</p>
+            <h2>Will you be my Valentine?</h2>
+            
+            <div class="valentine-options">
+                <button class="valentine-btn" id="yes-btn" onclick="acceptProposal()">YES! ❤️</button>
+                <button class="valentine-btn" id="no-btn" onmouseover="moveNoButton()" onclick="showError()">No 😢</button>
+            </div>
+            
+            <div class="error-message" id="error-message">Error: This option is not available. Please select "YES! ❤️"</div>
+            
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+            <div class="page-counter">Page 6 of 6</div>
+        </div>
+        
+        <!-- Page 7: Spline Animation After Saying Yes -->
+        <div class="page" id="page7">
+            <h1>You've Made Me the Happiest Man! ❤️</h1>
+            <p>Thank you for saying yes, my love! Here's a special animation to celebrate our Valentine's Day!</p>
+            
+            <div class="spline-container">
+                <iframe src='https://app.spline.design/ui/3d26d4a8-f3db-4f0a-8337-a5012f242a47' frameborder='0' width='100%' height='100%'></iframe>
+            </div>
+            
+            <p style="margin-top: 30px;">I love you more than words can express, Naomi. Happy Valentine's Day, my love! ❤️</p>
+            <div class="heart"><i class="fas fa-heart"></i></div>
+        </div>
+    </div>
+    
+    <!-- Wrong Answer Popup -->
+    <div class="popup" id="wrong-answer-popup">
+        <div class="popup-content">
+            <h3>Oops! 😒</h3>
+            <p>I can't believe you got that wrong! I'm going to kill you later 😒💔</p>
+            <button class="nav-btn" onclick="closePopup()" style="margin-top: 20px;">Continue Anyway</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 7;
+        const correctAnswers = {
+            'page2': '10 July 2024',
+            'page3': 'Quay Four',
+            'page4': 'Headphones',
+            'page5-1': 'Mouille Point',
+            'page5-2': 'Durban'
+        };
+        let answeredQuestions = {};
+        
+        // Initialize page
+        function initPage() {
+            updateProgress();
+        }
+        
+        // Update progress bar
+        function updateProgress() {
+            const progress = document.getElementById('progress');
+            const percentage = ((currentPage - 1) / (totalPages - 1)) * 100;
+            progress.style.width = `${percentage}%`;
+        }
+        
+        // Navigate to next page
+        function nextPage() {
+            if (currentPage < totalPages) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage++;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+                updateProgress();
+                
+                // Enable/disable next buttons based on whether question is answered
+                if (currentPage >= 2 && currentPage <= 5) {
+                    const nextBtn = document.getElementById(`next-btn-${currentPage}`);
+                    if (nextBtn) {
+                        nextBtn.disabled = !answeredQuestions[`page${currentPage}`];
+                    }
+                }
+            }
+        }
+        
+        // Navigate to previous page
+        function prevPage() {
+            if (currentPage > 1) {
+                document.getElementById(`page${currentPage}`).classList.remove('active');
+                currentPage--;
+                document.getElementById(`page${currentPage}`).classList.add('active');
+                updateProgress();
+            }
+        }
+        
+        // Check answer for questions
+        function checkAnswer(button, correctAnswer) {
+            const questionPage = button.closest('.page').id;
+            const options = button.parentElement.querySelectorAll('.option-btn');
+            
+            // Disable all options after selection
+            options.forEach(opt => {
+                opt.disabled = true;
+                if (opt.textContent === correctAnswer) {
+                    opt.classList.add('correct');
+                } else {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            // Mark question as answered
+            answeredQuestions[questionPage] = true;
+            
+            // Check if answer is wrong
+            if (button.textContent !== correctAnswer) {
+                // Show wrong answer popup
+                document.getElementById('wrong-answer-popup').style.display = 'flex';
+            }
+            
+            // Enable next button
+            const nextBtn = document.getElementById(`next-btn-${currentPage}`);
+            if (nextBtn) {
+                nextBtn.disabled = false;
+            }
+        }
+        
+        // Close popup
+        function closePopup() {
+            document.getElementById('wrong-answer-popup').style.display = 'none';
+        }
+        
+        // Move NO button when hovered (to make it hard to click)
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const container = document.querySelector('.valentine-options');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate random position within container
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
+        
+        // Show error when trying to click No
+        function showError() {
+            document.getElementById('error-message').style.display = 'block';
+            
+            // Move button again
+            moveNoButton();
+        }
+        
+        // Accept proposal
+        function acceptProposal() {
+            // Move to page 7 with Spline animation
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage = 7;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            updateProgress();
+        }
+        
+        // Initialize on load
+        window.onload = initPage;
+    </script>
+</body>
+</html>
